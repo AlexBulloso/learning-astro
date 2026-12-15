@@ -1,4 +1,19 @@
 ---
+const pageTitle = "About Me";
+
+const identity = {
+    firstName: "alex",
+    country: "uk",
+    occupation: "lolol",
+    hobbies: ["surviving", "breathing", "protein"],
+};
+
+const skills = ["writing","reading", "testing code"];
+
+const happy = true;
+const finished = false;
+const goal = 3;
+
 ---
 
 <html lang="en">
@@ -8,16 +23,39 @@
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>{pageTitle}</title>
 	</head>
 	<body>
         <a href="/">Home</a>
 		<a href="/about/">Abt</a>
         <a href="/blog/">Blog</a>
-		<h1>my astro site</h1>
+		<h1>{pageTitle}</h1>
+
 		<h2>working through astro</h2>
 		<p> working through astro's tutorial</p>
 
 		<p> i forgot how to do css oh no</p>
-	</body>
+        
+
+        <p>facts about me</p>
+        <ul> 
+            <li>i am {identity.firstName}</li>
+            <li>i live in {identity.country}, {identity.occupation}. </li>
+            {identity.hobbies.length >= 2 &&
+                <li>Two of my hobbies are: {identity.hobbies[0]} and {identity.hobbies[1]}</li>
+    
+            }
+      
+        </ul>
+        <ul>
+            {skills.map((skill) => <li>{skill}</li>)}        
+        </ul>  
+
+
+        {happy && <p>I am happy to be learning Astro!</p>}
+
+        {finished && <p>I finished this tutorial!</p>}
+
+        {goal === 3 ? <p>My goal is to finish in 3 days.</p> : <p>My goal is not 3 days.</p>}
+    </body>
 </html>
