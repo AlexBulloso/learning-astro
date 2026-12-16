@@ -1,9 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Greeting from "../components/Greeting"
 const pageTitle = "Home Page"
 ---
 <BaseLayout pageTitle={pageTitle}>
-	<h2>My awesome blog</h2>
+	<Greeting client:load messages={["Hello everybody my name is markiplier", "hi test", "hi test 2", "hi test 3"]}/>
+		<h2>My awesome blog</h2>
 	<h2>working through astro</h2>
 	<p> working through astro's tutorial</p>
 
